@@ -1,0 +1,12 @@
+.DS_Store
+**/.DS_Store
+
+# Ship only the assets this build actually uses.
+# Everything else stays local, out of the published site.
+assets/*
+!assets/crtkmb.jpg
+!assets/ME AND PETE.jpg
+!assets/Premiere Pro Timeline 2.jpg
+!assets/tillettfilm-hero_web.mp4
+!assets/intro/
+!assets/filmography/

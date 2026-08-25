@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "first-cut",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "4781", "--directory", "/Users/charlietillett/Documents/Tillett-Film/clients/mark-hassell"],
+      "port": 4781
+    }
+  ]
+}
