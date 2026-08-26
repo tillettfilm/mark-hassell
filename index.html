@@ -2144,8 +2144,8 @@
     });
   });
 
-  // Paste the new Formspree endpoint id here before sending this link to Mark.
-  const FORMSPREE_ID = '[FORMSPREE_ID]';
+  // Formspree endpoint for Mark's greenlight (https://formspree.io/f/mrpgzzqb).
+  const FORMSPREE_ID = 'mrpgzzqb';
 
   // If the endpoint is unset or the POST fails, fall back to a prefilled email so a
   // greenlight is never silently lost.
@@ -2166,7 +2166,7 @@
       const amount = btn.dataset.amount;
       const invoice = btn.dataset.invoice;
       playClosingReel();
-      if (!/^[a-z]+$/i.test(FORMSPREE_ID)) {
+      if (!/^[a-z0-9]+$/i.test(FORMSPREE_ID)) {
         setTimeout(() => greenlightFallback(option, amount, invoice, email), 1200);
         return;
       }
