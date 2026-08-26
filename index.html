@@ -1883,8 +1883,8 @@
         <input type="email" id="greenlightEmail" class="agreement-email-input" placeholder="your@email.com">
       </div>
       <div class="agreement-actions">
-        <button type="button" class="btn-cta greenlight-btn" data-option="The Content Quarter (Sep-Nov)" data-amount="£4,500, billed £1,500 a month" data-invoice="the first £1,500 and confirm the September shoot night">Greenlight the Quarter →</button>
-        <button type="button" class="btn-cta ghost greenlight-btn" data-option="S&amp;C Launch Session" data-amount="£2,000" data-invoice="the 50% deposit (£1,000) and confirm the September shoot night">Greenlight the Launch Session →</button>
+        <button type="button" class="btn-cta greenlight-btn" data-option="The Content Quarter · September to November" data-short="The Content Quarter" data-price="£4,500" data-amount="£4,500, billed £1,500 a month" data-invoice="the first £1,500 and confirm the September shoot night">Greenlight the Quarter →</button>
+        <button type="button" class="btn-cta ghost greenlight-btn" data-option="S&amp;C Launch Session · September" data-short="S&amp;C Launch Session" data-price="£2,000" data-amount="£2,000" data-invoice="the 50% deposit (£1,000) and confirm the September shoot night">Greenlight the Launch Session →</button>
         <a href="mailto:charlie@tillettfilm.com?subject=Re: The First Cut" class="btn-cta ghost">Reply with questions</a>
       </div>
 
@@ -2149,12 +2149,20 @@
 
   // If the endpoint is unset or the POST fails, fall back to a prefilled email so a
   // greenlight is never silently lost.
-  function greenlightFallback(option, amount, invoice, email) {
-    const subject = encodeURIComponent('Greenlight · ' + option);
+  // The subject line alone must say which option Mark picked, so it reads in the
+  // inbox list without opening anything.
+  function greenlightSubject(btn) {
+    return 'GREENLIGHT · Mark Hassell · ' + btn.dataset.short.toUpperCase() + ' (' + btn.dataset.price + ')';
+  }
+
+  // If the endpoint fails, fall back to a prefilled email so a greenlight is never lost.
+  function greenlightFallback(btn, email) {
+    const subject = encodeURIComponent(greenlightSubject(btn));
     const body = encodeURIComponent(
-      'Mark Hassell has greenlighted ' + option + ' at ' + amount + '.\n' +
-      'Send ' + invoice + '.\n\n' +
-      'Email: ' + email
+      'OPTION CHOSEN: ' + btn.dataset.option + '\n' +
+      'INVESTMENT: ' + btn.dataset.amount + '\n' +
+      'NEXT STEP: send ' + btn.dataset.invoice + '\n\n' +
+      'Mark\'s email: ' + email
     );
     window.location.href = 'mailto:charlie@tillettfilm.com?subject=' + subject + '&body=' + body;
   }
@@ -2162,28 +2170,27 @@
   document.querySelectorAll('.greenlight-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const email = document.getElementById('greenlightEmail')?.value.trim() || '(no email entered)';
-      const option = btn.dataset.option;
-      const amount = btn.dataset.amount;
-      const invoice = btn.dataset.invoice;
       playClosingReel();
       if (!/^[a-z0-9]+$/i.test(FORMSPREE_ID)) {
-        setTimeout(() => greenlightFallback(option, amount, invoice, email), 1200);
+        setTimeout(() => greenlightFallback(btn, email), 1200);
         return;
       }
       fetch('https://formspree.io/f/' + FORMSPREE_ID, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          subject: 'Mark Hassell · Greenlight · ' + option,
-          message: 'Mark Hassell has greenlighted ' + option + ' at ' + amount + '. Send ' + invoice + '.',
-          option: option,
-          amount: amount,
+          // _subject is Formspree's special field: it sets the notification subject line.
+          _subject: greenlightSubject(btn),
+          'OPTION CHOSEN': btn.dataset.option,
+          'Investment': btn.dataset.amount,
+          'Next step': 'Send ' + btn.dataset.invoice,
+          'Client': 'Mark Hassell',
           email: email,
           _replyto: email !== '(no email entered)' ? email : 'charlie@tillettfilm.com'
         })
       }).then(r => {
-        if (!r.ok) greenlightFallback(option, amount, invoice, email);
-      }).catch(() => greenlightFallback(option, amount, invoice, email));
+        if (!r.ok) greenlightFallback(btn, email);
+      }).catch(() => greenlightFallback(btn, email));
     });
   });
 </script>
