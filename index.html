@@ -1000,6 +1000,18 @@
   .btn-cta.ghost { background: transparent; color: var(--ink); }
   .btn-cta.ghost:hover { background: var(--ink); color: #fff; }
 
+  /* Once a greenlight is sent both buttons lock, so a second and contradictory
+     choice cannot be submitted from the same page. The chosen one stays solid
+     and reads as done; the other recedes. */
+  .btn-cta:disabled { cursor: default; opacity: 0.3; }
+  .btn-cta:disabled:hover { background: var(--ink); color: #fff; }
+  .btn-cta.ghost:disabled:hover { background: transparent; color: var(--ink); }
+  .btn-cta.greenlit:disabled,
+  .btn-cta.greenlit:disabled:hover {
+    opacity: 1;
+    background: var(--ink); color: #fff; border-color: var(--ink);
+  }
+
   .agreement-signature {
     margin-top: 32px;
     padding-top: 18px;
@@ -2167,8 +2179,18 @@
     window.location.href = 'mailto:charlie@tillettfilm.com?subject=' + subject + '&body=' + body;
   }
 
+  // One greenlight per page. Closing the reel returns Mark to this act, so without
+  // this he could send a second, contradictory choice.
+  let greenlit = false;
+
   document.querySelectorAll('.greenlight-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      if (greenlit) return;
+      greenlit = true;
+      document.querySelectorAll('.greenlight-btn').forEach(b => { b.disabled = true; });
+      btn.classList.add('greenlit');
+      btn.textContent = '\u2713 Greenlit \u00b7 ' + btn.dataset.short;
+
       const email = document.getElementById('greenlightEmail')?.value.trim() || '(no email entered)';
       playClosingReel();
       if (!/^[a-z0-9]+$/i.test(FORMSPREE_ID)) {
