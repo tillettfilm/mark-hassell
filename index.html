@@ -271,7 +271,6 @@
     flex-direction: column;
   }
   @media (max-width: 700px) { .scene { padding: 70px 18px 220px; } }
-  @media (max-width: 700px) { .scene[data-scene="welcome"] { padding-bottom: 400px; } }
   @media (max-width: 700px) { .hide-mobile { display: none; } }
   .scene.active {
     display: flex;
@@ -1513,56 +1512,11 @@
     </div>
   </section>
 
-  <!-- ====== ACT 02 — WELCOME VIDEO ======
-       CHARLIE: Drop a 30-60 second welcome video into assets/welcome.mp4.
-       This is a personal note framing the proposal — different from the brochure intro.
-       Suggestion: "Lee, here's the proposal we talked about. Take your time. Sign at the
-       end if it lands. Either way, thank you for the call." -->
-  <section class="scene" data-scene="welcome" data-title="Directed By">
-    <div class="scene-inner">
-      <div class="scene-header">
-          <div class="label-caps">Act 02</div>
-          <div class="film-credit-role">Directed by</div>
-          <h2 class="film-credit-name">Charlie Tillett</h2>
-          <p class="film-credit-byline">Director and founder of Tillett Film. Six years making cinematic brand films for founders and premium brands. Below, a short note framing this proposal.</p>
-        </div>
-
-      <div class="video-frame portrait video-thumb" data-video="assets/intro/charlie-intro_web.mp4" style="cursor:pointer;">
-        <video src="assets/intro/charlie-intro_web.mp4#t=0.001" muted playsinline preload="metadata" style="width:100%;height:100%;display:block;pointer-events:none;"></video>
-        <div class="work-card-thumb-play"></div>
-      </div>
-      <p class="video-tag"><strong>In the video:</strong> a walkthrough of the film proposal, the production approach and what happens after green light.</p>
-
-      <div class="director-credits">
-        <div class="director-credit-line">
-          <span class="director-credit-role">Working since</span>
-          <span class="director-credit-rule"></span>
-          <span class="director-credit-value">2020</span>
-        </div>
-        <div class="director-credit-line">
-          <span class="director-credit-role">Founder projects</span>
-          <span class="director-credit-rule"></span>
-          <span class="director-credit-value">150+ delivered</span>
-        </div>
-        <div class="director-credit-line">
-          <span class="director-credit-role">Brands this year</span>
-          <span class="director-credit-rule"></span>
-          <span class="director-credit-value">14 booked</span>
-        </div>
-        <div class="director-credit-line">
-          <span class="director-credit-role">Based in</span>
-          <span class="director-credit-rule"></span>
-          <span class="director-credit-value">Berkshire, Worldwide</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====== ACT 03 — WHAT YOU TOLD ME ====== -->
+  <!-- ====== ACT 02 — WHAT YOU TOLD ME ====== -->
   <section class="scene alt" data-scene="told" data-title="Based On">
     <div class="scene-inner">
       <div class="scene-header">
-        <div class="label-caps">Act 03</div>
+        <div class="label-caps">Act 02</div>
         <div class="film-credit-role">Based on what you have told me</div>
         <h2 class="film-credit-name">Mark Hassell</h2>
         <p class="film-credit-byline">Three things I know so far, and what each one means for the work.</p>
@@ -1609,11 +1563,11 @@
     </div>
   </section>
 
-  <!-- ====== ACT 04 — THE FILM ====== -->
+  <!-- ====== ACT 03 — THE FILM ====== -->
   <section class="scene" data-scene="story" data-title="The Film">
     <div class="scene-inner">
       <div class="scene-header">
-        <div class="label-caps">Act 04 · The Film</div>
+        <div class="label-caps">Act 03 · The Film</div>
         <h2 class="heading-large">Three months. Establish, prove, own.</h2>
         <p class="body-large" style="margin-top:14px; max-width:720px;">A quarter built in three moves. One session captured a month, cut for Instagram and your channels and stocked up for the tool launch. September establishes the brand. October proves it. November makes it the only choice.</p>
       </div>
@@ -1640,7 +1594,7 @@
     </div>
   </section>
 
-  <!-- ====== ACT 05 — PREVIOUS WORK ======
+  <!-- ====== ACT 04 — PREVIOUS WORK ======
        CHARLIE: This is where you show clients what your work actually looks and feels like.
        The featured video should be the single most relevant piece for this client. Replace
        the placeholder div with a Vimeo/YouTube embed or local video.
@@ -1648,7 +1602,7 @@
   <section class="scene alt" data-scene="work" data-title="Filmography">
     <div class="scene-inner wide">
       <div class="scene-header">
-        <div class="label-caps">Act 05 · Filmography</div>
+        <div class="label-caps">Act 04 · Filmography</div>
         <h2 class="heading-large">Selected works.</h2>
         <p class="body-large" style="margin-top:14px; max-width:680px;">Four films selected for reference. Press play on any of them.</p>
       </div>
@@ -1731,11 +1685,11 @@
     </div>
   </section>
 
-  <!-- ====== ACT 06 — THE LOOKBOOK (Creative Direction) ====== -->
+  <!-- ====== ACT 05 — THE LOOKBOOK (Creative Direction) ====== -->
   <section class="scene alt" data-scene="treatment" data-title="The Lookbook">
     <div class="scene-inner wide">
       <div class="scene-header">
-        <div class="label-caps">Act 06 · The Lookbook</div>
+        <div class="label-caps">Act 05 · The Lookbook</div>
         <h2 class="heading-large">How it will look. How it will feel.</h2>
         <!-- WORKING TITLE — the candidate name for the film itself.
              A real filmmaker move. Updates per client. -->
@@ -1785,11 +1739,11 @@
     </div>
   </section>
 
-  <!-- ====== ACT 07 — THE PRODUCTION ====== -->
+  <!-- ====== ACT 06 — THE PRODUCTION ====== -->
   <section class="scene" data-scene="production" data-title="Production Schedule">
     <div class="scene-inner">
       <div class="scene-header">
-        <div class="label-caps">Act 07 · Production Schedule</div>
+        <div class="label-caps">Act 06 · Production Schedule</div>
         <h2 class="heading-large">How we make it.</h2>
         <p class="body-large" style="margin-top:14px; max-width:680px;">From green light to delivery. The target start is the first Thursday in September, so the brand is established before the tool launches.</p>
       </div>
@@ -1836,11 +1790,11 @@
     </div>
   </section>
 
-  <!-- ====== ACT 08 — THE INVESTMENT ====== -->
+  <!-- ====== ACT 07 — THE INVESTMENT ====== -->
   <section class="scene" data-scene="investment" data-title="The Investment">
     <div class="scene-inner narrow">
       <div class="scene-header">
-        <div class="label-caps">Act 08 · The Investment</div>
+        <div class="label-caps">Act 07 · The Investment</div>
         <h2 class="heading-large">The investment.</h2>
         <p class="body-large" style="margin-top:14px;">Two ways in. The same standard either way.</p>
       </div>
@@ -1903,10 +1857,10 @@
     </div>
   </section>
 
-  <!-- ====== ACT 09 — THE AGREEMENT ====== -->
+  <!-- ====== ACT 08 — THE AGREEMENT ====== -->
   <section class="scene agreement" data-scene="agreement" data-title="Greenlight">
     <div class="agreement-inner">
-      <div class="label-caps" style="margin-bottom:18px;">Act 09 · Greenlight</div>
+      <div class="label-caps" style="margin-bottom:18px;">Act 08 · Greenlight</div>
       <p class="agreement-quote">Two options. One choice. That is the paperwork.</p>
 
       <div class="agreement-steps">
@@ -1964,11 +1918,9 @@
     <button class="step-dot" data-step="6" aria-label="Act 7">07</button>
     <span class="step-divider"></span>
     <button class="step-dot" data-step="7" aria-label="Act 8">08</button>
-    <span class="step-divider"></span>
-    <button class="step-dot" data-step="8" aria-label="Act 9">09</button>
   </div>
   <div class="bottombar-inner">
-    <div class="nav-tag" id="navTag"><strong>Act 01 of 09</strong>eight acts to greenlight</div>
+    <div class="nav-tag" id="navTag"><strong>Act 01 of 08</strong>seven acts to greenlight</div>
     <div class="nav-buttons">
       <button class="nav-btn" id="prevBtn" disabled>Back</button>
       <button class="nav-btn primary" id="nextBtn">Next: A Welcome <span class="nav-btn-arrow">→</span></button>
@@ -2190,11 +2142,6 @@
       const src = thumb.dataset.video;
       if (src) openLightbox(src);
     });
-  });
-
-  // Welcome video placeholder
-  document.getElementById('welcomeVideo')?.addEventListener('click', () => {
-    alert('Replace this placeholder with a Vimeo, YouTube or local <video> embed in the source.');
   });
 
   // Paste the new Formspree endpoint id here before sending this link to Mark.
